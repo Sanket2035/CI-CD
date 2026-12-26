@@ -1,24 +1,24 @@
 name: CI-CD pipeline
+
 on:
   push:
     branches: [main]
-    
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      -name: checkout code
-      uses: actions/checkout@v5
-      
-      -name: setup node jobs  
-      uses: actions/setup-node@v3
-      with:
-        node-version: 16
+      - name: checkout code
+        uses: actions/checkout@v5
 
-      -name: install dependencies
-      run: npm install
+      - name: setup node jobs
+        uses: actions/setup-node@v4
+        with:
+          node-version: 16
 
-      -name: Run tests
-      run: npm test
+      - name: install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test
